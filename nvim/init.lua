@@ -198,13 +198,11 @@ packadd("Plugins", {
 
 	"https://github.com/monaqa/dial.nvim",
 	"https://gitlab.com/itaranto/id3.nvim",
-	"https://github.com/Aasim-A/scrollEOF.nvim",
 	"https://github.com/chrisgrieser/nvim-spider",
-	"https://github.com/catgoose/nvim-colorizer.lua",
 	"https://github.com/HiPhish/rainbow-delimiters.nvim",
 
-	"https://github.com/rebelot/heirline.nvim",
 	"https://github.com/SmiteshP/nvim-navic",
+	"https://github.com/rebelot/heirline.nvim",
 	"https://github.com/zeioth/heirline-components.nvim",
 
 	"https://github.com/stevearc/aerial.nvim",
@@ -272,9 +270,6 @@ packadd("Plugins", {
 	},
 
 	["markup"] = {
-		"https://github.com/jmbuhr/otter.nvim",
-		"https://github.com/quarto-dev/quarto-nvim",
-		"https://github.com/hakonharnes/img-clip.nvim",
 		"https://github.com/chomosuke/typst-preview.nvim",
 		"https://github.com/MeanderingProgrammer/render-markdown.nvim",
 	},

@@ -1,9 +1,3 @@
--- require("typst-preview").setup({
--- 	debug = true,
--- })
-
-require("quarto").setup({})
-
 require("render-markdown").setup({
 	render_modes = { "n" },
 
