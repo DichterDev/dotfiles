@@ -17,11 +17,30 @@ ts.setup({
 	install_dir = vim.fn.stdpath("data") .. "/site",
 })
 
-ts.install({ "vim", "vimdoc", "lua", "markdown", "markdown_inline" })
+local pre_installed_parsers = {
+	"c",
+	"lua",
+	"markdown",
+	"markdown_inline",
+	"query",
+	"vim",
+	"vimdoc",
+}
 
-Autocmd("FileType", "ts-hl-enable", {
-	callback = function()
-		pcall(vim.treesitter.start)
+Autocmd("FileType", "ts-setup", {
+	callback = function(args)
+		local ts = require("nvim-treesitter")
+		local lang = vim.treesitter.language.get_lang(args.match)
+
+		if vim.list_contains(ts.get_available(), lang) then
+			if
+				not vim.list_contains(ts.get_installed(), lang)
+				and not vim.list_contains(pre_installed_parsers, lang)
+			then
+				ts.install(lang):wait()
+			end
+			vim.treesitter.start(args.buf)
+		end
 	end,
 })
 
