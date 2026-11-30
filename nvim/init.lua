@@ -24,7 +24,6 @@ Autocmd("ColorScheme", "transparent-bg", {
 		local prop = util.hl.get_prop
 
 		local hls = vim.api.nvim_get_hl(0, { link = true })
-
 		local normal = vim.api.nvim_get_hl(0, { name = "Normal" })
 
 		for name, hl in pairs(hls) do
@@ -188,7 +187,6 @@ packadd("Plugins", {
 	"https://github.com/Aasim-A/scrollEOF.nvim",
 	"https://github.com/chrisgrieser/nvim-spider",
 	"https://github.com/catgoose/nvim-colorizer.lua",
-	"https://github.com/rafamadriz/friendly-snippets",
 	"https://github.com/HiPhish/rainbow-delimiters.nvim",
 
 	"https://github.com/rebelot/heirline.nvim",
@@ -236,8 +234,6 @@ packadd("Plugins", {
 		"https://github.com/nanotee/sqls.nvim",
 		"https://github.com/seblyng/roslyn.nvim",
 		"https://github.com/mfussenegger/nvim-jdtls",
-		-- "https://github.com/idelice/nvim-jls",
-		"https://github.com/onlyati/quadlet-lsp.nvim",
 	},
 
 	["explorer"] = {

@@ -55,7 +55,10 @@ local StatusColumn = {
 	init = function(self)
 		self.bufnr = vim.api.nvim_get_current_buf()
 	end,
-	lib.foldcolumn({ foldcolumn = { padding = { left = 1, right = 1 } } }),
+	{
+		provider = " ",
+	},
+	lib.foldcolumn(),
 	lib.numbercolumn(),
 	lib.signcolumn(),
 	{

@@ -12,14 +12,6 @@ map({ "n", "x" }, "0", "v:count == 0 ? 'g0' : '0'", { expr = true })
 map({ "n", "x" }, "^", "v:count == 0 ? 'g^' : '^'", { expr = true })
 map({ "n", "x" }, "$", "v:count == 0 ? 'g$' : '$'", { expr = true })
 
-map("n", "<leader>t", function()
-	os.execute("kitty --class float-term")
-end)
-
-map("n", "<leader>T", function()
-	os.execute(string.format("kitty --class float-term --directory '%s'", vim.fn.expand("%:p:h")))
-end)
-
 map("n", "<leader>u", ":Undotree<CR>", { desc = "[u]ndotree" })
 
 map("n", "<C-d>", "<C-d>zz")
@@ -54,31 +46,22 @@ map({ "x", "o" }, "V", function()
 end, { desc = "[V]isual decrement" })
 
 map({ "n", "v" }, "<leader>y", '"+y', { desc = "[y]ank to clipboard" })
-map("n", "<leader>yy", '"+yy', { desc = "[yy]ank to clipboard" })
-map("n", "<leader>Y", '"+y_', { desc = "[Y]ank to clipboard" })
-
-map({ "n", "v" }, "<leader>p", '"+p', { desc = "[p]aste from clipboard" })
-map({ "n", "v" }, "<leader>P", '"+P"', { desc = "[P]aste from clipboard" })
 
 map("n", "<leader>d", vim.diagnostic.open_float, { desc = "[d]iagnostic float" })
 
 combo("i", "jk", "<BS><BS><ESC>")
-combo("i", "kj", "<BS><BS><ESC>")
 combo("t", "jk", "<BS><BS><C-\\><C-n>")
-combo("t", "kj", "<BS><BS><C-\\><C-n>")
 
 local mode = { "i", "c" }
 
 multi(mode, "<Tab>", {
 	"blink_next",
-	"minisnippets_next",
 	"increase_indent",
 	"jump_after_close",
 })
 
 multi(mode, "<S-Tab>", {
 	"blink_prev",
-	"minisnippets_prev",
 	"decrease_indent",
 	"jump_before_open",
 })
@@ -91,6 +74,16 @@ multi(mode, "<CR>", {
 multi("i", "<BS>", {
 	"minipairs_bs",
 	"hungry_bs",
+})
+
+multi("i", "<C-h>", {
+	"minisnippets_prev",
+	"vimsnippet_prev",
+})
+
+multi("i", "<C-l>", {
+	"minisnippets_next",
+	"vimsnippet_next",
 })
 
 multi(mode, "<C-n>", {
@@ -110,8 +103,6 @@ combo({ "n", "i", "x", "c" }, "<Esc><Esc>", function()
 	vim.cmd("nohlsearch")
 end)
 
---#region FLASH
-
 map({ "n", "x", "o" }, "s", function()
 	require("flash").jump()
 end)
@@ -120,30 +111,15 @@ map({ "n", "x", "o" }, "S", function()
 	require("flash").treesitter()
 end)
 
-map({ "n", "x", "o" }, "r", function()
-	require("flash").remote()
-end)
-
-map({ "n", "x", "o" }, "R", function()
-	require("flash").treesitter_search()
-end)
-
---#endregion
-
 map("n", "<leader>x", "<CMD>Oil<CR>", { desc = "e[x]plore" })
 
 map("n", "<leader>X", function()
 	require("oil").open(vim.fn.getcwd())
 end, { desc = "e[X]plore cwd" })
 
-map("n", "<leader>H", function()
-	require("oil").open(vim.fn.expand("~"))
-end, { desc = "explore [H]ome" })
-
 map("n", "<leader>E", "<CMD>Neotree toggle show right<CR>", { desc = "toggle neotree" })
 
 map("n", "<leader>o", "<CMD>AerialToggle!<CR>", { desc = "toggle aerial [o]utline" })
-map({ "n" }, "<leader>gg", "<CMD>Neogit<CR>", { desc = "Show Neogit UI" })
 
 --#region FZF
 map("n", "<leader>F", "<CMD>FzfLua global<CR>", { desc = "[F]ind" })

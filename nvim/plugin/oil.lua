@@ -3,7 +3,6 @@ require("oil").setup({
 		"icon",
 	},
 	view_options = {
-		show_hidden = true,
 		is_always_hidden = function(name, _)
 			return name == ".." or name == ".git"
 		end,
@@ -12,14 +11,13 @@ require("oil").setup({
 		border = "bold",
 	},
 	skip_confirm_for_simple_edits = true,
+	use_default_keymaps = false,
 	keymaps = {
+		["g."] = "actions.toggle_hidden",
+		["gr"] = "actions.refresh",
+		["g?"] = "actions.show_help",
+		["<CR>"] = "actions.select",
 		["h"] = { "actions.parent", mode = "n" },
 		["l"] = { "actions.select", mode = "n" },
-		["gr"] = { "actions.refresh" },
-		["<C-h>"] = {},
-		["<C-j>"] = {},
-		["<C-k>"] = {},
-		["<C-l>"] = {},
-		["<C-s>"] = {},
 	},
 })

@@ -7,17 +7,21 @@ return {
 				targetDir = true,
 			},
 			checkOnSave = true,
+			check = {
+				command = "clippy",
+				extraArgs = { "--", "-W", "clippy::pedantic" },
+			},
 			diagnostics = {
 				enable = true,
 				experimental = { enable = true },
 			},
 			inlayHints = {
-				bindingModeHints = { enable = true },
+				bindingModeHints = { enable = false },
 				closingBraceHints = { enable = true },
 				closureReturnTypeHints = { enable = "always" },
 				lifetimeElisionHints = { enable = "skip_trivial" },
 				reborrowHints = { enable = "always" },
-				typeHints = { enable = true },
+				typeHints = { enable = false },
 				parameterHints = { enable = true },
 				chainingHints = { enable = true },
 			},

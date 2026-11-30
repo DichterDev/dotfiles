@@ -20,16 +20,13 @@ require("mason-tool-installer").setup({
 
 		-- PRETTIER
 		"prettierd",
-
-		-- ESLINT
 		"eslint_d",
 		"eslint-lsp",
+		"oxlint",
+		"oxfmt",
 
 		"vtsls",
 		"vue-language-server",
-
-		"oxlint",
-		"oxfmt",
 
 		-- GO
 		"gopls",
@@ -46,22 +43,15 @@ require("mason-tool-installer").setup({
 
 		-- JAVA
 		"jdtls",
-		"jls",
 		"java-test",
 		"java-debug-adapter",
 		"vscode-spring-boot-tools",
-
-		-- QML
-		"qmlls",
 
 		-- CSHARP
 		"roslyn",
 
 		-- HTML
-		-- "superhtml",
 		"html-lsp",
-		"htmx-lsp",
-		"jinja-lsp",
 
 		-- CSS
 		"css-lsp",
@@ -69,35 +59,15 @@ require("mason-tool-installer").setup({
 		"csskit",
 		"tailwindcss-language-server",
 
-		-- GLSL
-		-- "glsl_analyzer",
-
-		-- SQL
-		"sqls",
-		"sleek",
-
-		-- FISH
+		-- SHELL
 		"fish-lsp",
-		-- BASH
 		"bash-language-server",
 
 		-- TYPST
 		"tinymist",
 
-		-- TOML
+		-- CONFIG
 		"tombi",
-
-		-- YAML
-		"yaml-language-server",
-
-		-- JSON
 		"json-lsp",
-
-		-- NIX
-		"nil",
-		"nixfmt",
-
-		-- DOCKER
-		-- "docker-language-server",
 	},
 })
