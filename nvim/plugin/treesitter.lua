@@ -27,6 +27,7 @@ local pre_installed_parsers = {
 	"vimdoc",
 }
 
+-- From https://github.com/nvim-treesitter/nvim-treesitter/issues/8221#issuecomment-3436658280
 Autocmd("FileType", "ts-setup", {
 	callback = function(args)
 		local ts = require("nvim-treesitter")

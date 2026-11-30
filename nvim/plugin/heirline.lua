@@ -6,12 +6,6 @@ local condition = require("heirline-components.all").condition
 
 vim.o.showtabline = 2
 
-require("heirline-components").setup({
-	colors = {
-		darkestgrey = "#16161e",
-	},
-})
-
 components.init.subscribe_to_events()
 heirline.load_colors(components.hl.get_colors())
 
@@ -21,15 +15,21 @@ local StatusLine = {
 	lib.git_branch(),
 	lib.diagnostics(),
 	{
-		provider = function(self)
-			local full_path = vim.api.nvim_buf_get_name(self.bufnr or 0)
-			if full_path == "" then
-				return ""
-			end
+		{
+			provider = function(self)
+				local full_path = vim.api.nvim_buf_get_name(self.bufnr or 0)
+				if full_path == "" then
+					return ""
+				end
 
-			local dir = vim.fn.fnamemodify(full_path, ":~:.:h")
-			return dir == "." and "" or (dir .. "/")
-		end,
+				local dir = vim.fn.fnamemodify(full_path, ":~:.:h")
+				return dir == "." and "" or (dir .. "/")
+			end,
+			hl = {
+				fg = "lightgreen",
+				bold = true,
+			},
+		},
 		lib.file_info({
 			file_icon = false,
 			filename = {},
@@ -40,10 +40,6 @@ local StatusLine = {
 				bold = true,
 			},
 		}),
-		hl = {
-			fg = "lightgreen",
-			bold = true,
-		},
 	},
 	lib.fill(),
 	lib.file_info(),

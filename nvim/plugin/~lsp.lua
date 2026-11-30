@@ -41,4 +41,5 @@ vim.lsp.enable({
 	-- "nil_ls",
 	-- "qmlls",
 	-- "superhtml",
+	"quadlet_lsp",
 })

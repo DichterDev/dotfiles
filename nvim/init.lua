@@ -3,6 +3,20 @@ local util = require("util")
 Autocmd = util.cmd.autocmd
 Usercmd = util.cmd.usercmd
 
+vim.filetype.add({
+	extension = {
+		container = "quadlet",
+		network = "quadlet",
+		volume = "quadlet",
+		kube = "quadlet",
+		pod = "quadlet",
+		build = "quadlet",
+		image = "quadlet",
+	},
+})
+
+vim.treesitter.language.register("ini", "quadlet")
+
 --#region DIAGNOSTIC
 
 vim.diagnostic.config({

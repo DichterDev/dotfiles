@@ -17,11 +17,11 @@ fzf.setup({
 			["shift-tab"] = "up",
 
 			["alt-j"] = "toggle+down",
-			["alt-n"] = "toggle+down",
-			["alt-down"] = "toggle+down",
 			["alt-k"] = "toggle+up",
+			["alt-n"] = "toggle+down",
 			["alt-p"] = "toggle+up",
 			["alt-up"] = "toggle+up",
+			["alt-down"] = "toggle+down",
 		},
 	},
 	grep = {
