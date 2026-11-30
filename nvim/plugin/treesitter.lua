@@ -19,15 +19,23 @@ ts.setup({
 
 ts.install({ "vim", "vimdoc", "lua", "markdown", "markdown_inline" })
 
+Autocmd("FileType", "ts-hl-enable", {
+	callback = function()
+		pcall(vim.treesitter.start)
+	end,
+})
+
 require("nvim-ts-autotag").setup({})
 
 require("treesitter-context").setup({
-	mode = "topline",
+	mode = "cursor",
 })
 
 Autocmd("ColorScheme", "ts-context-remove-bg", {
 	callback = function()
-		vim.api.nvim_set_hl(0, "TreesitterContext", { bg = "NONE", update = true })
-		vim.api.nvim_set_hl(0, "TreesitterContextLineNumber", { bg = "NONE", update = true })
+		local bg = require("util.highlight").get_prop("TablineSel", "bg")
+
+		vim.api.nvim_set_hl(0, "TreesitterContext", { fg = "NONE", bg = bg, update = true })
+		vim.api.nvim_set_hl(0, "TreesitterContextLineNumber", { link = "TablineSel", update = true })
 	end,
 })
